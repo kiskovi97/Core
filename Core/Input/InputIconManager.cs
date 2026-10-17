@@ -85,7 +85,6 @@ namespace Kiskovi.Core
                 case "rightArrow":
                     return Right;
             }
-            Debug.LogWarning(controlPath + " has no icon");
             return null;
         }
     }
