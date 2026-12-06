@@ -11,7 +11,6 @@ namespace Kiskovi.Core
         public DialogSpeaker speaker;
         public GameObject dialogObj;
         public TMP_Text dialogText;
-        public float speed = 1f;
 
         [Inject]
         private IDialogSystem _dialogSystem;
@@ -19,7 +18,7 @@ namespace Kiskovi.Core
         private void SetDialog(LocalizedString localizedString, float progress)
         {
             var text = localizedString.GetLocalizedString();
-            int charCount = Mathf.FloorToInt(text.Length * progress * speed);
+            int charCount = Mathf.FloorToInt(text.Length * progress);
 
             dialogText.text = text;
             dialogText.maxVisibleCharacters = charCount;
@@ -46,7 +45,7 @@ namespace Kiskovi.Core
             var line = _dialogSystem.CurrentDialogLine;
             if (line != null && line.Value.speaker == speaker)
             {
-                SetDialog(line.Value.text, _dialogSystem.LineProgress);
+                SetDialog(line.Value.text, _dialogSystem.TextRevealProgress);
             }
             else
             {

@@ -10,10 +10,13 @@ namespace Kiskovi.Core
         bool isDialogActive { get; }
         DialogLine? CurrentDialogLine { get; }
         float LineProgress { get; }
+        float TextRevealProgress { get; }
         void StartDialog(DialogData dialog, bool restart = false);
         void EndDialog(bool triggerEnding = false);
         void SkipNextLine();
         event Action<DialogData> onDialogEnd;
+        event Action<DialogSpeaker> DialogStarted;
+        event Action<DialogSpeaker> DialogEnded;
     }
 
     internal class DialogSystem : ITickable, IDialogSystem
@@ -22,6 +25,8 @@ namespace Kiskovi.Core
         public static readonly float WAIT_TIME_AFTER_END = 1f;
         public static readonly float MIN_TIMER = 1f;
         public event Action<DialogData> onDialogEnd;
+        public event Action<DialogSpeaker> DialogStarted;
+        public event Action<DialogSpeaker> DialogEnded;
 
         private SignalBus _signalBus;
 
@@ -29,6 +34,7 @@ namespace Kiskovi.Core
         private int _dialogIndex = 0;
         private float _dialogTimer = 0f;
         private bool _showFull = false;
+        private float _textRevealSpeed = 1f;
 
         public bool isDialogActive => _currentDialog != null;
         public DialogLine? CurrentDialogLine
@@ -55,16 +61,28 @@ namespace Kiskovi.Core
             }
         }
 
-        public DialogSystem(SignalBus signalBus)
+        public float TextRevealProgress => Mathf.Clamp01(LineProgress * _textRevealSpeed);
+
+        public DialogSystem(SignalBus signalBus, float textRevealSpeed)
         {
             _signalBus = signalBus;
+            _textRevealSpeed = Mathf.Max(0.01f, textRevealSpeed);
             _signalBus.Subscribe<UIInteractions.SkipDialogSignal>(SkipNextLine);
         }
 
         public void StartDialog(DialogData dialog, bool restart = false)
         {
+            if (dialog == null)
+            {
+                EndDialog();
+                return;
+            }
+
             if (!restart && _currentDialog == dialog)
                 return;
+
+            if (_currentDialog != null)
+                EndDialog();
 
             _currentDialog = dialog;
             _dialogIndex = 0;
@@ -79,9 +97,10 @@ namespace Kiskovi.Core
                 _dialogTimer = 0f;
             }
             _showFull = false;
+            DialogStarted?.Invoke(_currentDialog.mainSpeaker);
         }
 
-        public void EndDialog(bool triggerEnding)
+        public void EndDialog(bool triggerEnding = false)
         {
             if (triggerEnding && _currentDialog != null)
             {
@@ -109,7 +128,11 @@ namespace Kiskovi.Core
                         break;
                 }
             }
-            onDialogEnd?.Invoke(_currentDialog);
+            if (_currentDialog != null)
+            {
+                DialogEnded?.Invoke(_currentDialog.mainSpeaker);
+                onDialogEnd?.Invoke(_currentDialog);
+            }
             _currentDialog = null;
             _dialogIndex = 0;
             _dialogTimer = 0f;
