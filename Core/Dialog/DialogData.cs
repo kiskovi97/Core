@@ -14,6 +14,7 @@ namespace Kiskovi.Core
         NPC_Marta,
         NPC_Klara,
         NPC_Boss,
+        NPC_Gardener,
     }
 
     public enum EndDialogEvent
