@@ -17,6 +17,7 @@ namespace Kiskovi.Core
         event Action<DialogData> onDialogEnd;
         event Action<DialogSpeaker> DialogStarted;
         event Action<DialogSpeaker> DialogEnded;
+        event Action<DialogSpeaker> SpeakerChanged;
     }
 
     internal class DialogSystem : ITickable, IDialogSystem
@@ -27,6 +28,7 @@ namespace Kiskovi.Core
         public event Action<DialogData> onDialogEnd;
         public event Action<DialogSpeaker> DialogStarted;
         public event Action<DialogSpeaker> DialogEnded;
+        public event Action<DialogSpeaker> SpeakerChanged;
 
         private SignalBus _signalBus;
 
@@ -160,6 +162,7 @@ namespace Kiskovi.Core
                     var line = _currentDialog.Lines[_dialogIndex];
                     _dialogTimer = CalculateDuration(line);
                     _showFull = false;
+                    SpeakerChanged?.Invoke(line.speaker);
                 }
                 else
                 {
