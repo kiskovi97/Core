@@ -21,6 +21,8 @@ namespace Kiskovi.Core
             : base(move) { }
     }
 
+    public class InspectSignal : InputSimpleSignal { }
+
     public class UIInteractions
     {
         public class ExitSignal : InputSimpleSignal { }

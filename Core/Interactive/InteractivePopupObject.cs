@@ -30,12 +30,12 @@ namespace Kiskovi.Core
 
         private void Subscribe()
         {
-            signalBus.Subscribe<UIInteractions.AcceptSignal>(OnInterract);
+            signalBus.Subscribe<InspectSignal>(OnInterract);
         }
 
         private void Unsubscribe()
         {
-            signalBus.TryUnsubscribe<UIInteractions.AcceptSignal>(OnInterract);
+            signalBus.TryUnsubscribe<InspectSignal>(OnInterract);
         }
 
         private void CheckAll(bool force = false)
@@ -45,7 +45,7 @@ namespace Kiskovi.Core
             {
                 _isInteractable = isInteractable;
 
-                if (infoObj != null)
+                if (infoObj != null && !_isInteractable)
                 {
                     infoObj.SetActive(false, force);
                 }

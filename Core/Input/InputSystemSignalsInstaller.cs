@@ -32,6 +32,7 @@ namespace Kiskovi.Core
             Container.DeclareSignal<UIInteractions.ModifyValueSignal>().OptionalSubscriber();
             Container.DeclareSignal<UIInteractions.SkipSignal>().OptionalSubscriber();
             Container.DeclareSignal<UIInteractions.SkipDialogSignal>().OptionalSubscriber();
+            Container.DeclareSignal<InspectSignal>().OptionalSubscriber();
 
             Container.DeclareSignal<MoveSignal>().WithId(PlayerId.Player1).OptionalSubscriber();
             Container.DeclareSignal<MoveSignal>().WithId(PlayerId.Player2).OptionalSubscriber();

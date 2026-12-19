@@ -48,6 +48,7 @@ namespace Kiskovi.Core
         {
             if (instant)
             {
+                prevValue = active;
                 gameObject.SetActive(active);
                 return;
             }
