@@ -297,6 +297,13 @@ namespace Kiskovi.Core
                 var shortPath = path.Last();
                 if (shortPath == "y" || shortPath == "x")
                     shortPath = path[path.Length - 2];
+                if (
+                    shortPath == "up"
+                    || shortPath == "down"
+                    || shortPath == "left"
+                    || shortPath == "right"
+                )
+                    shortPath = string.Join("/", path.TakeLast(2));
 
                 switch (InputSignals.Scheme)
                 {
