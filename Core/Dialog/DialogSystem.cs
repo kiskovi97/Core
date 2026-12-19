@@ -14,9 +14,9 @@ namespace Kiskovi.Core
         void StartDialog(DialogData dialog, bool restart = false);
         void EndDialog(bool triggerEnding = false);
         void SkipNextLine();
-        event Action<DialogData, bool> onDialogEnd;
+        event Action<DialogData> onDialogFinished;
         event Action<DialogSpeaker> DialogStarted;
-        event Action<DialogSpeaker> DialogEnded;
+        event Action DialogEnded;
         event Action<DialogSpeaker> SpeakerChanged;
     }
 
@@ -25,9 +25,9 @@ namespace Kiskovi.Core
         public static readonly float SECOND_PER_CHARACTER = 0.1f;
         public static readonly float WAIT_TIME_AFTER_END = 1f;
         public static readonly float MIN_TIMER = 1f;
-        public event Action<DialogData, bool> onDialogEnd;
+        public event Action<DialogData> onDialogFinished;
         public event Action<DialogSpeaker> DialogStarted;
-        public event Action<DialogSpeaker> DialogEnded;
+        public event Action DialogEnded;
         public event Action<DialogSpeaker> SpeakerChanged;
 
         private SignalBus _signalBus;
@@ -130,10 +130,10 @@ namespace Kiskovi.Core
                         break;
                 }
             }
-            if (_currentDialog != null)
+            DialogEnded?.Invoke();
+            if (_currentDialog != null && triggerEnding)
             {
-                DialogEnded?.Invoke(_currentDialog.mainSpeaker);
-                onDialogEnd?.Invoke(_currentDialog, triggerEnding);
+                onDialogFinished?.Invoke(_currentDialog);
             }
             _currentDialog = null;
             _dialogIndex = 0;
