@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Zenject;
 
 namespace Kiskovi.Core
 {
@@ -12,17 +13,28 @@ namespace Kiskovi.Core
         public GameObject nearObject;
         public GameObject nearestObject;
         public GameObject notNearEnoughObject;
-        public TriggerAction onTriggerEnter;
-        public TriggerAction onTriggerExit;
+
+        [SerializeField]
+        private ActionList _onTriggerEnterActions = new();
+
+        [SerializeField]
+        private ActionList _onTriggerExitActions = new();
 
         public GameObject ClosestObject => interactions.FirstOrDefault()?.gameObject;
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onTriggerEnterActions.Inject(container);
+            _onTriggerExitActions.Inject(container);
+        }
 
         private void OnTriggerEnter(Collider other)
         {
             if (other.gameObject.CompareTag("Player") && other.isTrigger == false)
             {
                 players.Add(other.gameObject);
-                if (onTriggerEnter != null) onTriggerEnter.Trigger();
+                _onTriggerEnterActions.Execute();
             }
         }
 
@@ -32,7 +44,7 @@ namespace Kiskovi.Core
             {
                 players.Remove(other.gameObject);
                 if (players.Count == 0)
-                    if (onTriggerExit != null) onTriggerExit.Trigger();
+                    _onTriggerExitActions.Execute();
             }
         }
 
@@ -41,7 +53,7 @@ namespace Kiskovi.Core
             if (collision.gameObject.CompareTag("Player") && collision.isTrigger == false)
             {
                 players.Add(collision.gameObject);
-                if (onTriggerEnter != null) onTriggerEnter.Trigger();
+                _onTriggerEnterActions.Execute();
             }
         }
 
@@ -50,7 +62,7 @@ namespace Kiskovi.Core
             if (other.gameObject.CompareTag("Player") && other.isTrigger == false)
             {
                 players.Remove(other.gameObject);
-                if (onTriggerExit != null) onTriggerExit.Trigger();
+                _onTriggerExitActions.Execute();
             }
         }
 
