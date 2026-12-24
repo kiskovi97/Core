@@ -9,9 +9,16 @@ namespace Kiskovi.Core
     {
         public InputActionReference inputActionRef;
 
-        public TriggerAction onPressed;
+        [SerializeField]
+        private ActionList _onPressedActions = new();
 
         private InputAction _inputAction;
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onPressedActions.Inject(container);
+        }
 
         private void Awake()
         {
@@ -36,7 +43,7 @@ namespace Kiskovi.Core
 
         private void OnActionPressed()
         {
-            if (onPressed != null) onPressed.Trigger();
+            _onPressedActions.Execute();
         }
     }
 }
