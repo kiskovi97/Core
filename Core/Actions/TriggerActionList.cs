@@ -7,18 +7,21 @@ namespace Kiskovi.Core
         public TriggerAction[] Actions;
         public bool triggerActionsOfChildren = true;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
             foreach (var action in Actions)
             {
-                Trigger(action);
+                if (action != null)
+                    action.Trigger();
             }
 
             if (triggerActionsOfChildren)
             {
                 foreach (Transform trans in transform)
                 {
-                    Trigger(trans.GetComponent<TriggerAction>());
+                    var action = trans.GetComponent<TriggerAction>();
+                    if (action != null)
+                        action.Trigger();
                 }
             }
         }

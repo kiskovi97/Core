@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
@@ -48,7 +48,7 @@ namespace Kiskovi.Core
                 && (parent == null || parent.isInFront)
             )
                 acceptButton.onClick.Invoke();
-            TriggerAction.Trigger(onAccept);
+            if (onAccept != null) onAccept.Trigger();
         }
 
         public void OnDecline()
@@ -60,7 +60,7 @@ namespace Kiskovi.Core
                 && (parent == null || parent.isInFront)
             )
                 cancelButton.onClick.Invoke();
-            TriggerAction.Trigger(onDecline);
+            if (onDecline != null) onDecline.Trigger();
         }
     }
 }

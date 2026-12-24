@@ -1,10 +1,10 @@
-﻿namespace Kiskovi.Core
+namespace Kiskovi.Core
 {
     internal class CloseWindowAction : TriggerAction
     {
         public UIWindow window;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
             if (window != null)
                 window.Close();

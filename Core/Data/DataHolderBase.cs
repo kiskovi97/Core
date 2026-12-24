@@ -16,7 +16,7 @@ namespace Kiskovi.Core
 
             OnChanged?.Invoke();
 
-            TriggerAction.Trigger(OnItemChanged);
+            if (OnItemChanged != null) OnItemChanged.Trigger();
         }
     }
 }

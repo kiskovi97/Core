@@ -1,4 +1,4 @@
-﻿using Unity.Cinemachine;
+using Unity.Cinemachine;
 
 namespace Kiskovi.Core
 {
@@ -7,7 +7,7 @@ namespace Kiskovi.Core
         public CinemachineCamera virtualCamera;
         public int priority;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
             if (virtualCamera != null)
             {

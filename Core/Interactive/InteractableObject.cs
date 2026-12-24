@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -22,7 +22,7 @@ namespace Kiskovi.Core
             if (other.gameObject.CompareTag("Player") && other.isTrigger == false)
             {
                 players.Add(other.gameObject);
-                TriggerAction.Trigger(onTriggerEnter);
+                if (onTriggerEnter != null) onTriggerEnter.Trigger();
             }
         }
 
@@ -32,7 +32,7 @@ namespace Kiskovi.Core
             {
                 players.Remove(other.gameObject);
                 if (players.Count == 0)
-                    TriggerAction.Trigger(onTriggerExit);
+                    if (onTriggerExit != null) onTriggerExit.Trigger();
             }
         }
 
@@ -41,7 +41,7 @@ namespace Kiskovi.Core
             if (collision.gameObject.CompareTag("Player") && collision.isTrigger == false)
             {
                 players.Add(collision.gameObject);
-                TriggerAction.Trigger(onTriggerEnter);
+                if (onTriggerEnter != null) onTriggerEnter.Trigger();
             }
         }
 
@@ -50,7 +50,7 @@ namespace Kiskovi.Core
             if (other.gameObject.CompareTag("Player") && other.isTrigger == false)
             {
                 players.Remove(other.gameObject);
-                TriggerAction.Trigger(onTriggerExit);
+                if (onTriggerExit != null) onTriggerExit.Trigger();
             }
         }
 

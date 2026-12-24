@@ -11,9 +11,9 @@ namespace Kiskovi.Dialog
         [Inject]
         private IDialogSystem system;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
-            base.Trigger(parameter);
+            base.Trigger();
             system.StartDialog(dialogData);
         }
     }

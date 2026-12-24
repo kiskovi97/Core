@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Kiskovi.Core
 {
@@ -16,7 +16,7 @@ namespace Kiskovi.Core
         {
             if (!onlyReEnable || disabledOnce)
                 if (!onlyWhenTimeIsOn || Time.timeScale > 0.1f)
-                    TriggerAction.Trigger(action);
+                    if (action != null) action.Trigger();
         }
 
         private void Update()
@@ -24,7 +24,7 @@ namespace Kiskovi.Core
             if (!triggered && onlyWhenTimeIsOn && Time.timeScale > 0.1f)
             {
                 triggered = true;
-                TriggerAction.Trigger(action);
+                if (action != null) action.Trigger();
             }
         }
 

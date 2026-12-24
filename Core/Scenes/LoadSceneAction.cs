@@ -11,7 +11,7 @@ namespace Kiskovi.Core
         [Inject]
         private SignalBus _signalBus;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
             _signalBus.TryFire(
                 new SceneLoadRequestSignal()

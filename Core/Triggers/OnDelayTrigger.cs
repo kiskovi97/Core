@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 
 namespace Kiskovi.Core
@@ -16,7 +16,7 @@ namespace Kiskovi.Core
         private IEnumerator DelayTrigger()
         {
             yield return new WaitForSeconds(delay);
-            TriggerAction.Trigger(action);
+            if (action != null) action.Trigger();
         }
     }
 }

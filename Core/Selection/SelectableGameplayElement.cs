@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -114,7 +114,7 @@ namespace Kiskovi.Core
         {
             if (Accesable)
             {
-                TriggerAction.Trigger(onMainAction);
+                if (onMainAction != null) onMainAction.Trigger();
             }
         }
 

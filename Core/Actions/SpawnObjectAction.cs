@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using Zenject;
 
 namespace Kiskovi.Core
@@ -11,9 +11,9 @@ namespace Kiskovi.Core
         [Inject]
         private DiContainer container;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
-            base.Trigger(parameter);
+            base.Trigger();
 
             if (container != null)
             {

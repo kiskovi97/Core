@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using Zenject;
 
 namespace Kiskovi.Core
@@ -26,7 +26,7 @@ namespace Kiskovi.Core
 
         private void OnActionPressed()
         {
-            TriggerAction.Trigger(onPressed);
+            if (onPressed != null) onPressed.Trigger();
         }
     }
 }

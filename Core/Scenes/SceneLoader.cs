@@ -56,6 +56,15 @@ namespace Kiskovi.Core
         [SerializeField]
         private TriggerAction onLoadingEnd;
 
+        [SerializeField]
+        private ActionList _onSceneChangeActions = new();
+
+        [SerializeField]
+        private ActionList _onLoadingStartActions = new();
+
+        [SerializeField]
+        private ActionList _onLoadingEndActions = new();
+
         private static readonly string DE_LOAD_DEFAULT = "deLoad";
         private static readonly string DE_LOAD_NONE = "deLoad_none";
         private static readonly string LOAD_DEFAULT = "Load";
@@ -75,12 +84,16 @@ namespace Kiskovi.Core
         internal void Initialize(
             SceneProvider sceneProvider,
             SignalBus signalBus,
-            ITimeManager timeManager
+            ITimeManager timeManager,
+            DiContainer container
         ) //ITimeManager timeManager,
         {
             _timeManager = timeManager;
             _sceneProvider = sceneProvider;
             _signalBus = signalBus;
+            _onSceneChangeActions.Inject(container);
+            _onLoadingStartActions.Inject(container);
+            _onLoadingEndActions.Inject(container);
         }
 
         private void Start()
@@ -200,8 +213,15 @@ namespace Kiskovi.Core
             yield return new WaitForSecondsRealtime(delayTime);
             if (animator != null)
                 animator.SetTrigger(deloadTriggerName);
-            TriggerAction.Trigger(onLoadingStart);
-            TriggerAction.Trigger(onSceneChange);
+            if (_onLoadingStartActions.HasActions)
+                _onLoadingStartActions.Execute();
+            else if (onLoadingStart != null)
+                onLoadingStart.Trigger();
+
+            if (_onSceneChangeActions.HasActions)
+                _onSceneChangeActions.Execute();
+            else if (onSceneChange != null)
+                onSceneChange.Trigger();
 
             yield return new WaitForSecondsRealtime(animationTime);
             _timeManager.SetStableTimePausePanel(true);
@@ -217,7 +237,10 @@ namespace Kiskovi.Core
                 uiBlock.SetActive(false);
             if (animator != null)
                 animator.SetTrigger(loadTrigger);
-            TriggerAction.Trigger(onLoadingEnd);
+            if (_onLoadingEndActions.HasActions)
+                _onLoadingEndActions.Execute();
+            else if (onLoadingEnd != null)
+                onLoadingEnd.Trigger();
             yield return new WaitForSecondsRealtime(animationDelay);
             if (loadingPanel != null)
                 loadingPanel.SetObjectActive(false);

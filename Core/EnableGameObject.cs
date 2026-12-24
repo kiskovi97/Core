@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Kiskovi.Core
 {
@@ -7,7 +7,7 @@ namespace Kiskovi.Core
         public GameObject obj;
         public bool enable;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
             obj.SetActive(enable);
         }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -84,7 +84,7 @@ namespace Kiskovi.Core
         {
             if (!interactable)
                 return;
-            TriggerAction.Trigger(onChanged);
+            if (onChanged != null) onChanged.Trigger();
             value--;
             SetValue();
         }
@@ -93,7 +93,7 @@ namespace Kiskovi.Core
         {
             if (!interactable)
                 return;
-            TriggerAction.Trigger(onChanged);
+            if (onChanged != null) onChanged.Trigger();
             value++;
             SetValue();
         }

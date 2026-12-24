@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 namespace Kiskovi.Core
@@ -21,7 +21,7 @@ namespace Kiskovi.Core
             {
                 if (parameterEvent.name == parameter)
                 {
-                    TriggerAction.Trigger(parameterEvent.action);
+                    if (parameterEvent.action != null) parameterEvent.action.Trigger();
                 }
             }
         }

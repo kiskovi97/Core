@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Kiskovi.Core
 {
@@ -8,14 +8,15 @@ namespace Kiskovi.Core
         public TriggerAction onActivated;
         private float _coolDownTime;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
-            base.Trigger(parameter);
+            base.Trigger();
 
             if (_coolDownTime > 0)
                 return;
 
-            Trigger(onActivated);
+            if (onActivated != null)
+                onActivated.Trigger();
 
             _coolDownTime = coolDown;
         }

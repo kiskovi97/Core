@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -41,7 +41,7 @@ namespace Kiskovi.Core
 
         protected void OnEnable()
         {
-            TriggerAction.Trigger(onShow);
+            if (onShow != null) onShow.Trigger();
         }
 
         public void SetActive(bool active, bool instant = false)
@@ -80,7 +80,7 @@ namespace Kiskovi.Core
 
         private IEnumerator DestroyAnimation()
         {
-            TriggerAction.Trigger(onHide);
+            if (onHide != null) onHide.Trigger();
             SetTrigger("onDestroy");
             if (unscaledTime)
                 yield return new WaitForSecondsRealtime(destroyTime);
@@ -96,7 +96,7 @@ namespace Kiskovi.Core
                 yield return new WaitForSecondsRealtime(debounceTime);
             else
                 yield return new WaitForSeconds(debounceTime);
-            TriggerAction.Trigger(onHide);
+            if (onHide != null) onHide.Trigger();
             SetTrigger("onHide");
             if (unscaledTime)
                 yield return new WaitForSecondsRealtime(hideTime);

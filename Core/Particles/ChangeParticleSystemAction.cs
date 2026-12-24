@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Kiskovi.Core
 {
@@ -13,7 +13,7 @@ namespace Kiskovi.Core
             Stop,
         }
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
             switch (change)
             {

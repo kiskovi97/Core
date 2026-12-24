@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Kiskovi.Core
 {
@@ -17,7 +17,7 @@ namespace Kiskovi.Core
                 && (!onlyNonTrigger || !collision.isTrigger)
             )
             {
-                TriggerAction.Trigger(onTriggerEnter);
+                if (onTriggerEnter != null) onTriggerEnter.Trigger();
             }
         }
 
@@ -28,7 +28,7 @@ namespace Kiskovi.Core
                 && (!onlyNonTrigger || !collision.isTrigger)
             )
             {
-                TriggerAction.Trigger(onTriggerExit);
+                if (onTriggerExit != null) onTriggerExit.Trigger();
             }
         }
     }

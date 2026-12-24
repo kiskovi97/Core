@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,9 +16,9 @@ namespace Kiskovi.Core
         [Inject]
         private SignalBus signalBus;
 
-        public override async void Trigger(params object[] parameter)
+        public override async void Trigger()
         {
-            base.Trigger(parameter);
+            base.Trigger();
             await databaseManager.ClearAll();
             signalBus.TryFire(new ReloadSceneSignal());
         }

@@ -113,7 +113,7 @@ namespace Kiskovi.Core
             if (UIBasePanel.Instance != null)
                 UIBasePanel.Instance.ToBack();
 
-            TriggerAction.Trigger(onOpen);
+            if (onOpen != null) onOpen.Trigger();
             AddToOpenedWindows(this);
             OnOpened();
             SetInProgress(this);
@@ -134,7 +134,7 @@ namespace Kiskovi.Core
             OnBackground();
 
             RemoveFromOpenedWindows(this);
-            TriggerAction.Trigger(onClose);
+            if (onClose != null) onClose.Trigger();
 
             SetInProgress(this);
 

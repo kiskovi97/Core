@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Kiskovi.Core
 {
@@ -8,7 +8,7 @@ namespace Kiskovi.Core
 
         public bool isActive;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
             foreach (var obj in objects)
             {

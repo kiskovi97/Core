@@ -1,4 +1,4 @@
-﻿using Zenject;
+using Zenject;
 
 namespace Kiskovi.Core
 {
@@ -7,7 +7,7 @@ namespace Kiskovi.Core
         [Inject]
         private ITutorialManager _manager;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
             _manager.ClearTutorials();
         }

@@ -11,7 +11,10 @@ namespace Kiskovi.Core
         private void OnEnable()
         {
             InputSystem.onAnyButtonPress.CallOnce(ctrl =>
-                TriggerAction.Trigger(onAnyButtonpressed)
+                {
+                    if (onAnyButtonpressed != null)
+                        onAnyButtonpressed.Trigger();
+                }
             );
         }
     }

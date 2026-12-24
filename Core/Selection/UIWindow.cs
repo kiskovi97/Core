@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -245,7 +245,7 @@ namespace Kiskovi.Core
             if (blockingObject != null)
                 blockingObject.SetObjectActive(true);
 
-            TriggerAction.Trigger(onOpen);
+            if (onOpen != null) onOpen.Trigger();
             AddToOpenedWindows(this);
             OnOpened();
 
@@ -276,7 +276,7 @@ namespace Kiskovi.Core
             if (blockingObject != null)
                 blockingObject.SetObjectActive(true);
 
-            TriggerAction.Trigger(onClose);
+            if (onClose != null) onClose.Trigger();
 
             SetInProgress(this);
             if (animator != null)

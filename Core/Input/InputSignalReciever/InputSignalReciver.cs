@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using Zenject;
 
@@ -37,7 +37,7 @@ namespace Kiskovi.Core
 
         private void SignalCalled(object signal)
         {
-            TriggerAction.Trigger(onSignalRecived);
+            if (onSignalRecived != null) onSignalRecived.Trigger();
         }
     }
 }

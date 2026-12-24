@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using Zenject;
 
 namespace Kiskovi.Core
@@ -40,7 +40,7 @@ namespace Kiskovi.Core
         {
             movement = signal.value;
             if (movement.magnitude > 0f)
-                TriggerAction.Trigger(OnMoved);
+                if (OnMoved != null) OnMoved.Trigger();
         }
 
         private void FixedUpdate()

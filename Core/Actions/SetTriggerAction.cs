@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Kiskovi.Core
 {
@@ -7,7 +7,7 @@ namespace Kiskovi.Core
         public string trigger;
         public Animator animator;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
             if (animator != null)
                 animator.SetTrigger(trigger);

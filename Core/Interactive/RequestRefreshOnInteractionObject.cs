@@ -1,10 +1,10 @@
-﻿namespace Kiskovi.Core
+namespace Kiskovi.Core
 {
     internal class RequestRefreshOnInteractionObject : TriggerAction
     {
         public InteractionObject target;
 
-        public override void Trigger(params object[] parameter)
+        public override void Trigger()
         {
             target.RequestRefresh();
         }
