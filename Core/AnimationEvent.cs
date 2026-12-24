@@ -1,5 +1,7 @@
 using System;
+using Kiskovi.Core;
 using UnityEngine;
+using Zenject;
 
 namespace Kiskovi.Core
 {
@@ -21,7 +23,8 @@ namespace Kiskovi.Core
             {
                 if (parameterEvent.name == parameter)
                 {
-                    if (parameterEvent.action != null) parameterEvent.action.Trigger();
+                    if (parameterEvent.action != null)
+                        parameterEvent.action.Trigger();
                 }
             }
         }

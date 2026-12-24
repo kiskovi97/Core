@@ -1,3 +1,4 @@
+using Kiskovi.Core;
 using System;
 using UnityEngine;
 using Zenject;
@@ -6,7 +7,14 @@ namespace Kiskovi.Core
 {
     public class InputSignalReciver : MonoBehaviour
     {
-        public TriggerAction onSignalRecived;
+        [SerializeField]
+        private ActionList _onSignalRecivedActions = new();
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onSignalRecivedActions.Inject(container);
+        }
 
         [HideInInspector]
         public string inputActionSignalTypeName;
@@ -37,7 +45,7 @@ namespace Kiskovi.Core
 
         private void SignalCalled(object signal)
         {
-            if (onSignalRecived != null) onSignalRecived.Trigger();
+            _onSignalRecivedActions.Execute();
         }
     }
 }

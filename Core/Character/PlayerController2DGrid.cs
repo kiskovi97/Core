@@ -1,3 +1,4 @@
+using Kiskovi.Core;
 using UnityEngine;
 using Zenject;
 
@@ -9,7 +10,14 @@ namespace Kiskovi.Core
 
         public Rigidbody2D rigidBody;
         public float speed = 1.0f;
-        public TriggerAction OnMoved;
+        [SerializeField]
+        private ActionList _onMovedActions = new();
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onMovedActions.Inject(container);
+        }
         public LayerMask layerMask;
 
         [Inject]
@@ -50,7 +58,7 @@ namespace Kiskovi.Core
             movement = signal.value;
             if (movement.magnitude > 0f)
             {
-                if (OnMoved != null) OnMoved.Trigger();
+                _onMovedActions.Execute();
             }
         }
 

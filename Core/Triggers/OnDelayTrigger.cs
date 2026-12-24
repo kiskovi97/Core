@@ -1,3 +1,5 @@
+using Kiskovi.Core;
+using Zenject;
 using System.Collections;
 using UnityEngine;
 
@@ -6,7 +8,14 @@ namespace Kiskovi.Core
     internal class OnDelayTrigger : MonoBehaviour
     {
         public float delay;
-        public TriggerAction action;
+        [SerializeField]
+        private ActionList _actionActions = new();
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _actionActions.Inject(container);
+        }
 
         private void Start()
         {
@@ -16,7 +25,7 @@ namespace Kiskovi.Core
         private IEnumerator DelayTrigger()
         {
             yield return new WaitForSeconds(delay);
-            if (action != null) action.Trigger();
+            _actionActions.Execute();
         }
     }
 }

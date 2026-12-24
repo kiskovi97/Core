@@ -7,6 +7,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
+using Zenject;
 
 namespace Kiskovi.Core
 {
@@ -21,8 +22,9 @@ namespace Kiskovi.Core
         [SerializeField]
         private Button prevButton;
 
+
         [SerializeField]
-        private TriggerAction onChanged;
+        private ActionList _onChangedActions = new();
 
         [SerializeField]
         private bool IsClickEnabled = true;
@@ -32,6 +34,12 @@ namespace Kiskovi.Core
         private int value;
         private List<Dropdown.OptionData> options = new List<Dropdown.OptionData>();
         public Dropdown.OptionData Selected => options[value];
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onChangedActions.Inject(container);
+        }
 
         protected override void Start()
         {
@@ -84,7 +92,7 @@ namespace Kiskovi.Core
         {
             if (!interactable)
                 return;
-            if (onChanged != null) onChanged.Trigger();
+            _onChangedActions.Execute();
             value--;
             SetValue();
         }
@@ -93,7 +101,7 @@ namespace Kiskovi.Core
         {
             if (!interactable)
                 return;
-            if (onChanged != null) onChanged.Trigger();
+            _onChangedActions.Execute();
             value++;
             SetValue();
         }

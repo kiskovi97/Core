@@ -10,12 +10,20 @@ namespace Kiskovi.Core
     {
         public AnimatedObject infoObj;
         public GameObject interactableVisual;
-        public TriggerAction OnInteract;
+
+        [SerializeField]
+        private ActionList _onInteractActions = new();
 
         private HashSet<GameObject> players = new HashSet<GameObject>();
 
         [Inject]
         private SignalBus signalBus;
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onInteractActions.Inject(container);
+        }
 
         private bool _isInteractable = false;
 
@@ -103,7 +111,7 @@ namespace Kiskovi.Core
 
         protected virtual void OnInterract()
         {
-            if (OnInteract != null) OnInteract.Trigger();
+            _onInteractActions.Execute();
 
             if (infoObj != null)
             {

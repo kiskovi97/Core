@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Zenject;
 
 namespace Kiskovi.Core
 {
@@ -96,10 +97,12 @@ namespace Kiskovi.Core
         private GameObject blockingObject;
 
         [SerializeField]
-        private TriggerAction onOpen;
+        private ActionList _onOpenActions = new();
+
 
         [SerializeField]
-        private TriggerAction onClose;
+        private ActionList _onCloseActions = new();
+
 
         [SerializeField]
         private float closeAnimationTime = 0.2f;
@@ -108,6 +111,13 @@ namespace Kiskovi.Core
             windowObjects != null
             && windowObjects.Length > 0
             && windowObjects.Any(item => item.activeInHierarchy);
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onOpenActions.Inject(container);
+            _onCloseActions.Inject(container);
+        }
 
         protected virtual void Start()
         {
@@ -245,7 +255,7 @@ namespace Kiskovi.Core
             if (blockingObject != null)
                 blockingObject.SetObjectActive(true);
 
-            if (onOpen != null) onOpen.Trigger();
+            _onOpenActions.Execute();
             AddToOpenedWindows(this);
             OnOpened();
 
@@ -276,7 +286,7 @@ namespace Kiskovi.Core
             if (blockingObject != null)
                 blockingObject.SetObjectActive(true);
 
-            if (onClose != null) onClose.Trigger();
+            _onCloseActions.Execute();
 
             SetInProgress(this);
             if (animator != null)

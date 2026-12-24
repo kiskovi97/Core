@@ -47,14 +47,8 @@ namespace Kiskovi.Core
         [SerializeField]
         private GameObject uiBlock;
 
-        [SerializeField]
-        private TriggerAction onSceneChange;
 
-        [SerializeField]
-        private TriggerAction onLoadingStart;
 
-        [SerializeField]
-        private TriggerAction onLoadingEnd;
 
         [SerializeField]
         private ActionList _onSceneChangeActions = new();
@@ -213,15 +207,9 @@ namespace Kiskovi.Core
             yield return new WaitForSecondsRealtime(delayTime);
             if (animator != null)
                 animator.SetTrigger(deloadTriggerName);
-            if (_onLoadingStartActions.HasActions)
-                _onLoadingStartActions.Execute();
-            else if (onLoadingStart != null)
-                onLoadingStart.Trigger();
+            _onLoadingStartActions.Execute();
 
-            if (_onSceneChangeActions.HasActions)
-                _onSceneChangeActions.Execute();
-            else if (onSceneChange != null)
-                onSceneChange.Trigger();
+            _onSceneChangeActions.Execute();
 
             yield return new WaitForSecondsRealtime(animationTime);
             _timeManager.SetStableTimePausePanel(true);
@@ -237,10 +225,7 @@ namespace Kiskovi.Core
                 uiBlock.SetActive(false);
             if (animator != null)
                 animator.SetTrigger(loadTrigger);
-            if (_onLoadingEndActions.HasActions)
-                _onLoadingEndActions.Execute();
-            else if (onLoadingEnd != null)
-                onLoadingEnd.Trigger();
+            _onLoadingEndActions.Execute();
             yield return new WaitForSecondsRealtime(animationDelay);
             if (loadingPanel != null)
                 loadingPanel.SetObjectActive(false);

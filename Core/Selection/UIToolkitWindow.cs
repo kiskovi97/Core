@@ -1,3 +1,5 @@
+using Kiskovi.Core;
+using Zenject;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,10 +18,17 @@ namespace Kiskovi.Core
         private UIDocument uIDocument;
 
         [SerializeField]
-        private TriggerAction onOpen;
+        private ActionList _onOpenActions = new();
 
         [SerializeField]
-        private TriggerAction onClose;
+        private ActionList _onCloseActions = new();
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onOpenActions.Inject(container);
+            _onCloseActions.Inject(container);
+        }
 
         private VisualElement rootPanel;
 
@@ -113,7 +122,7 @@ namespace Kiskovi.Core
             if (UIBasePanel.Instance != null)
                 UIBasePanel.Instance.ToBack();
 
-            if (onOpen != null) onOpen.Trigger();
+            _onOpenActions.Execute();
             AddToOpenedWindows(this);
             OnOpened();
             SetInProgress(this);
@@ -134,7 +143,7 @@ namespace Kiskovi.Core
             OnBackground();
 
             RemoveFromOpenedWindows(this);
-            if (onClose != null) onClose.Trigger();
+            _onCloseActions.Execute();
 
             SetInProgress(this);
 

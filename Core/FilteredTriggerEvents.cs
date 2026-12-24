@@ -1,3 +1,5 @@
+using Kiskovi.Core;
+using Zenject;
 using UnityEngine;
 
 namespace Kiskovi.Core
@@ -7,8 +9,17 @@ namespace Kiskovi.Core
         public bool onlyNonTrigger;
         public string filterTag;
 
-        public TriggerAction onTriggerEnter;
-        public TriggerAction onTriggerExit;
+        [SerializeField]
+        private ActionList _onTriggerEnterActions = new();
+        [SerializeField]
+        private ActionList _onTriggerExitActions = new();
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onTriggerEnterActions.Inject(container);
+            _onTriggerExitActions.Inject(container);
+        }
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
@@ -17,7 +28,7 @@ namespace Kiskovi.Core
                 && (!onlyNonTrigger || !collision.isTrigger)
             )
             {
-                if (onTriggerEnter != null) onTriggerEnter.Trigger();
+                _onTriggerEnterActions.Execute();
             }
         }
 
@@ -28,7 +39,7 @@ namespace Kiskovi.Core
                 && (!onlyNonTrigger || !collision.isTrigger)
             )
             {
-                if (onTriggerExit != null) onTriggerExit.Trigger();
+                _onTriggerExitActions.Execute();
             }
         }
     }
