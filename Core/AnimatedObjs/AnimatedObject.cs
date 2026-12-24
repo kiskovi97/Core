@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Zenject;
 
 namespace Kiskovi.Core
 {
@@ -26,13 +27,23 @@ namespace Kiskovi.Core
         [SerializeField]
         private bool unscaledTime;
 
-        public TriggerAction onHide;
-        public TriggerAction onShow;
+        [SerializeField]
+        private ActionList _onHideActions = new();
+
+        [SerializeField]
+        private ActionList _onShowActions = new();
 
         private bool prevValue = false;
         private bool isDestroying = false;
 
         public bool PrevValue => prevValue;
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onHideActions.Inject(container);
+            _onShowActions.Inject(container);
+        }
 
         private void Awake()
         {
@@ -41,7 +52,7 @@ namespace Kiskovi.Core
 
         protected void OnEnable()
         {
-            if (onShow != null) onShow.Trigger();
+            _onShowActions.Execute();
         }
 
         public void SetActive(bool active, bool instant = false)
@@ -80,7 +91,7 @@ namespace Kiskovi.Core
 
         private IEnumerator DestroyAnimation()
         {
-            if (onHide != null) onHide.Trigger();
+            _onHideActions.Execute();
             SetTrigger("onDestroy");
             if (unscaledTime)
                 yield return new WaitForSecondsRealtime(destroyTime);
@@ -96,7 +107,7 @@ namespace Kiskovi.Core
                 yield return new WaitForSecondsRealtime(debounceTime);
             else
                 yield return new WaitForSeconds(debounceTime);
-            if (onHide != null) onHide.Trigger();
+            _onHideActions.Execute();
             SetTrigger("onHide");
             if (unscaledTime)
                 yield return new WaitForSecondsRealtime(hideTime);
