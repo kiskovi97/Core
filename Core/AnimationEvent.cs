@@ -12,7 +12,9 @@ namespace Kiskovi.Core
         public struct ParameterEvents
         {
             public string name;
-            public TriggerAction action;
+
+            [SerializeReference, SubclassSelector]
+            public IGameAction action;
         }
 
         public ParameterEvents[] parameterEvents;
@@ -24,7 +26,7 @@ namespace Kiskovi.Core
                 if (parameterEvent.name == parameter)
                 {
                     if (parameterEvent.action != null)
-                        parameterEvent.action.Trigger();
+                        parameterEvent.action.Execute();
                 }
             }
         }
