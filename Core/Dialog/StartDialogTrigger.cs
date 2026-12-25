@@ -19,18 +19,4 @@ namespace Kiskovi.Dialog
             _dialogSystem.StartDialog(_dialogData);
         }
     }
-
-    public class StartDialogTrigger : TriggerAction
-    {
-        public DialogData dialogData;
-
-        [Inject]
-        private IDialogSystem system;
-
-        public override void Trigger()
-        {
-            base.Trigger();
-            system.StartDialog(dialogData);
-        }
-    }
 }

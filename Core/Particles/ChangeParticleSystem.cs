@@ -31,23 +31,4 @@ namespace Kiskovi.Core
             }
         }
     }
-
-    internal class ChangeParticleSystem : TriggerAction
-    {
-        public ParticleSystem myParticleSystem;
-        public ChangeParticleSystemAction.ParticleSystemChange change;
-
-        public override void Trigger()
-        {
-            switch (change)
-            {
-                case ChangeParticleSystemAction.ParticleSystemChange.Play:
-                    myParticleSystem.Play();
-                    break;
-                case ChangeParticleSystemAction.ParticleSystemChange.Stop:
-                    myParticleSystem.Stop();
-                    break;
-            }
-        }
-    }
 }

@@ -17,15 +17,4 @@ namespace Kiskovi.Core
             particleTimer.AddTime(time);
         }
     }
-
-    internal class StartParticles : TriggerAction
-    {
-        public ParticleTimer particleTimer;
-        public float time = 1f;
-
-        public override void Trigger()
-        {
-            particleTimer.AddTime(time);
-        }
-    }
 }

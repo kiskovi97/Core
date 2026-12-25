@@ -18,16 +18,4 @@ namespace Kiskovi.Core
                 animator.SetTrigger(trigger);
         }
     }
-
-    public class SetAnimationTrigger : TriggerAction
-    {
-        public string trigger;
-        public Animator animator;
-
-        public override void Trigger()
-        {
-            if (animator != null)
-                animator.SetTrigger(trigger);
-        }
-    }
 }

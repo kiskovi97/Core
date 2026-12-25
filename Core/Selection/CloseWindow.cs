@@ -15,15 +15,4 @@ namespace Kiskovi.Core
                 window.Close();
         }
     }
-
-    internal class CloseWindow : TriggerAction
-    {
-        public UIWindow window;
-
-        public override void Trigger()
-        {
-            if (window != null)
-                window.Close();
-        }
-    }
 }

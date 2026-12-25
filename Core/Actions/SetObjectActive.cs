@@ -20,19 +20,4 @@ namespace Kiskovi.Core
             }
         }
     }
-
-    internal class SetObjectActive : TriggerAction
-    {
-        public GameObject[] objects;
-
-        public bool isActive;
-
-        public override void Trigger()
-        {
-            foreach (var obj in objects)
-            {
-                obj.SetActive(isActive);
-            }
-        }
-    }
 }

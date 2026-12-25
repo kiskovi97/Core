@@ -15,15 +15,4 @@ namespace Kiskovi.Core
                 window.Open();
         }
     }
-
-    internal class OpenWindow : TriggerAction
-    {
-        public UIWindow window;
-
-        public override void Trigger()
-        {
-            if (window != null)
-                window.Open();
-        }
-    }
 }
