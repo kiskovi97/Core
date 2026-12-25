@@ -1,17 +1,21 @@
+using System;
+using UnityEngine;
 using Zenject;
 
 namespace Kiskovi.Core
 {
-    internal class CompleteTutorial : TriggerAction
+    [Serializable]
+    public class CompleteTutorialAction : IGameAction
     {
-        public TutorialReference tutorial;
+        [SerializeField]
+        private TutorialReference _tutorial;
 
         [Inject]
         private ITutorialManager _manager;
 
-        public override void Trigger()
+        public void Execute()
         {
-            _manager.CompleteTutorial(tutorial);
+            _manager.CompleteTutorial(_tutorial);
         }
     }
 }
