@@ -1,12 +1,13 @@
 using Kiskovi.Core;
-using Zenject;
 using UnityEngine;
+using Zenject;
 
 namespace Kiskovi.Core
 {
-    internal class CooldownTriggerAction : TriggerAction
+    internal class CooldownTrigger : TriggerAction
     {
         public float coolDown = 30;
+
         [SerializeField]
         private ActionList _onActivatedActions = new();
 
@@ -15,6 +16,7 @@ namespace Kiskovi.Core
         {
             _onActivatedActions.Inject(container);
         }
+
         private float _coolDownTime;
 
         public override void Trigger()
