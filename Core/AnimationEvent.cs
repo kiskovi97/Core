@@ -19,6 +19,14 @@ namespace Kiskovi.Core
 
         public ParameterEvents[] parameterEvents;
 
+        [Inject]
+        public void Inject(DiContainer container)
+        {
+            foreach (var parameter in parameterEvents)
+                if (parameter.action != null)
+                    container.Inject(parameter.action);
+        }
+
         public void TriggerWIthParameter(string parameter)
         {
             foreach (var parameterEvent in parameterEvents)
