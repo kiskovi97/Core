@@ -13,14 +13,21 @@ namespace Kiskovi.Core
         private Button cancelButton;
 
         [SerializeField]
-        private TriggerAction onAccept;
+        private ActionList _onAcceptActions = new();
 
         [SerializeField]
-        private TriggerAction onDecline;
+        private ActionList _onDeclineActions = new();
         private UIPanel parent;
 
         [Inject]
         private SignalBus signalBus;
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onAcceptActions.Inject(container);
+            _onDeclineActions.Inject(container);
+        }
 
         private void Awake()
         {
@@ -48,7 +55,7 @@ namespace Kiskovi.Core
                 && (parent == null || parent.isInFront)
             )
                 acceptButton.onClick.Invoke();
-            if (onAccept != null) onAccept.Trigger();
+            _onAcceptActions.Execute();
         }
 
         public void OnDecline()
@@ -60,7 +67,7 @@ namespace Kiskovi.Core
                 && (parent == null || parent.isInFront)
             )
                 cancelButton.onClick.Invoke();
-            if (onDecline != null) onDecline.Trigger();
+            _onDeclineActions.Execute();
         }
     }
 }

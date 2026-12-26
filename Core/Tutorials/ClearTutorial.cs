@@ -1,13 +1,15 @@
+using System;
 using Zenject;
 
 namespace Kiskovi.Core
 {
-    internal class ClearTutorialAction : TriggerAction
+    [Serializable]
+    public class ClearTutorialsAction : IGameAction
     {
         [Inject]
         private ITutorialManager _manager;
 
-        public override void Trigger()
+        public void Execute()
         {
             _manager.ClearTutorials();
         }

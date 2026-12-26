@@ -1,10 +1,15 @@
+using System;
+using UnityEngine;
+
 namespace Kiskovi.Core
 {
-    internal class RequestRefreshOnInteractionObject : TriggerAction
+    [Serializable]
+    public class RequestRefreshOnInteractionObjectAction : IGameAction
     {
-        public InteractionObject target;
+        [SerializeField]
+        private InteractionObject target;
 
-        public override void Trigger()
+        public void Execute()
         {
             target.RequestRefresh();
         }

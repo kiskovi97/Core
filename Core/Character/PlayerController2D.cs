@@ -1,3 +1,4 @@
+using Kiskovi.Core;
 using UnityEngine;
 using Zenject;
 
@@ -10,8 +11,24 @@ namespace Kiskovi.Core
         public Rigidbody2D rigidBody;
         public float speed = 1.0f;
         public bool isMultiFriendly;
-        public TriggerAction OnMoved;
-        public TriggerAction OnTeleported;
+
+        [SerializeField]
+        private ActionList _onMovedActions = new();
+
+        [SerializeField]
+        private ActionList _onTeleportedActions = new();
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onMovedActions.Inject(container);
+            _onTeleportedActions.Inject(container);
+        }
+
+        public void TriggerTeleported()
+        {
+            _onTeleportedActions.Execute();
+        }
 
         [Inject]
         private SignalBus signalBus;
@@ -40,7 +57,7 @@ namespace Kiskovi.Core
         {
             movement = signal.value;
             if (movement.magnitude > 0f)
-                if (OnMoved != null) OnMoved.Trigger();
+                _onMovedActions.Execute();
         }
 
         private void FixedUpdate()

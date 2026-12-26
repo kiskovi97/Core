@@ -1,27 +1,30 @@
+using System;
 using UnityEngine;
 using Zenject;
 
 namespace Kiskovi.Core
 {
-    internal class SpawnObjectAction : TriggerAction
+    [Serializable]
+    public class SpawnObjectAction : IGameAction
     {
-        public Transform target;
-        public GameObject prefab;
+        [SerializeField]
+        private Transform target;
+
+        [SerializeField]
+        private GameObject prefab;
 
         [Inject]
         private DiContainer container;
 
-        public override void Trigger()
+        public void Execute()
         {
-            base.Trigger();
-
             if (container != null)
             {
                 container.InstantiatePrefab(prefab, target.position, target.rotation, null);
             }
             else
             {
-                Instantiate(prefab, target.position, target.rotation);
+                UnityEngine.Object.Instantiate(prefab, target.position, target.rotation);
             }
         }
     }

@@ -1,6 +1,8 @@
 using System;
+using Kiskovi.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using Zenject;
 
 namespace Kiskovi.Core
 {
@@ -24,8 +26,16 @@ namespace Kiskovi.Core
         [SerializeField]
         private int layer;
 
+
         [SerializeField]
-        private TriggerAction onMainAction;
+        private ActionList _onMainActionActions = new();
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onMainActionActions.Inject(container);
+        }
+
         protected bool isHover { get; private set; }
         protected bool isSelected { get; private set; }
 
@@ -114,7 +124,7 @@ namespace Kiskovi.Core
         {
             if (Accesable)
             {
-                if (onMainAction != null) onMainAction.Trigger();
+                _onMainActionActions.Execute();
             }
         }
 

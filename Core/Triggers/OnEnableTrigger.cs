@@ -1,10 +1,12 @@
 using UnityEngine;
+using Zenject;
 
 namespace Kiskovi.Core
 {
     internal class OnEnableTrigger : MonoBehaviour
     {
-        public TriggerAction action;
+        [SerializeField]
+        private ActionList _actionActions = new();
         public bool onlyReEnable;
         public bool onlyWhenTimeIsOn;
 
@@ -12,11 +14,17 @@ namespace Kiskovi.Core
 
         private bool triggered;
 
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _actionActions.Inject(container);
+        }
+
         private void OnEnable()
         {
             if (!onlyReEnable || disabledOnce)
                 if (!onlyWhenTimeIsOn || Time.timeScale > 0.1f)
-                    if (action != null) action.Trigger();
+                    _actionActions.Execute();
         }
 
         private void Update()
@@ -24,7 +32,7 @@ namespace Kiskovi.Core
             if (!triggered && onlyWhenTimeIsOn && Time.timeScale > 0.1f)
             {
                 triggered = true;
-                if (action != null) action.Trigger();
+                _actionActions.Execute();
             }
         }
 

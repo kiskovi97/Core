@@ -1,13 +1,19 @@
+using System;
 using Unity.Cinemachine;
+using UnityEngine;
 
 namespace Kiskovi.Core
 {
-    internal class ChangeCameraPriority : TriggerAction
+    [Serializable]
+    public class ChangeCameraPriorityAction : IGameAction
     {
-        public CinemachineCamera virtualCamera;
-        public int priority;
+        [SerializeField]
+        private CinemachineCamera virtualCamera;
 
-        public override void Trigger()
+        [SerializeField]
+        private int priority;
+
+        public void Execute()
         {
             if (virtualCamera != null)
             {

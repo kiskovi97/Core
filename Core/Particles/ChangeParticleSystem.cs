@@ -1,11 +1,16 @@
+using System;
 using UnityEngine;
 
 namespace Kiskovi.Core
 {
-    internal class ChangeParticleSystemAction : TriggerAction
+    [Serializable]
+    public class ChangeParticleSystemAction : IGameAction
     {
-        public ParticleSystem myParticleSystem;
-        public ParticleSystemChange change;
+        [SerializeField]
+        private ParticleSystem myParticleSystem;
+
+        [SerializeField]
+        private ParticleSystemChange change;
 
         public enum ParticleSystemChange
         {
@@ -13,7 +18,7 @@ namespace Kiskovi.Core
             Stop,
         }
 
-        public override void Trigger()
+        public void Execute()
         {
             switch (change)
             {

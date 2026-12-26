@@ -6,21 +6,21 @@ namespace Kiskovi.Core
     [CustomEditor(typeof(ColorizeGroup), editorForChildClasses: true)]
     internal class ColorizeGroupEditor : Editor
     {
-        ColorizeGroup triggerAction;
+        ColorizeGroup colorizeGroup;
 
         public override void OnInspectorGUI()
         {
             DrawDefaultInspector();
 
-            triggerAction = (ColorizeGroup)target;
+            colorizeGroup = (ColorizeGroup)target;
 
-            if (triggerAction == null)
+            if (colorizeGroup == null)
                 return;
 
             EditorGUILayout.Space();
             if (GUILayout.Button("Test OnEnable"))
             {
-                triggerAction.OnEnable();
+                colorizeGroup.OnEnable();
             }
         }
     }

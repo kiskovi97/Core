@@ -1,5 +1,7 @@
 using System;
+using Kiskovi.Core;
 using UnityEngine;
+using Zenject;
 
 namespace Kiskovi.Core
 {
@@ -10,10 +12,20 @@ namespace Kiskovi.Core
         public struct ParameterEvents
         {
             public string name;
-            public TriggerAction action;
+
+            [SerializeReference, SubclassSelector]
+            public IGameAction action;
         }
 
         public ParameterEvents[] parameterEvents;
+
+        [Inject]
+        public void Inject(DiContainer container)
+        {
+            foreach (var parameter in parameterEvents)
+                if (parameter.action != null)
+                    container.Inject(parameter.action);
+        }
 
         public void TriggerWIthParameter(string parameter)
         {
@@ -21,7 +33,8 @@ namespace Kiskovi.Core
             {
                 if (parameterEvent.name == parameter)
                 {
-                    if (parameterEvent.action != null) parameterEvent.action.Trigger();
+                    if (parameterEvent.action != null)
+                        parameterEvent.action.Execute();
                 }
             }
         }

@@ -4,15 +4,15 @@ using UnityEngine;
 namespace Kiskovi.Core
 {
     [Serializable]
-    public sealed class LegacyTriggerAction : IGameAction
+    public class OpenWindowAction : IGameAction
     {
         [SerializeField]
-        private TriggerAction _target;
+        private UIWindow window;
 
         public void Execute()
         {
-            if (_target != null)
-                _target.Trigger();
+            if (window != null)
+                window.Open();
         }
     }
 }

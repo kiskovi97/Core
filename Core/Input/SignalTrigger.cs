@@ -1,3 +1,4 @@
+using Kiskovi.Core;
 using UnityEngine;
 using Zenject;
 
@@ -12,7 +13,14 @@ namespace Kiskovi.Core
         [Inject(Id = "PlayerId")]
         private string _id;
 
-        public TriggerAction onPressed;
+        [SerializeField]
+        private ActionList _onPressedActions = new();
+
+        [Inject]
+        private void InjectActions(DiContainer container)
+        {
+            _onPressedActions.Inject(container);
+        }
 
         private void OnEnable()
         {
@@ -26,7 +34,7 @@ namespace Kiskovi.Core
 
         private void OnActionPressed()
         {
-            if (onPressed != null) onPressed.Trigger();
+            _onPressedActions.Execute();
         }
     }
 }
