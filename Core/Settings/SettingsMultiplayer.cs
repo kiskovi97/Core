@@ -6,24 +6,27 @@ namespace Kiskovi.Core
 {
     public class SettingsMultiplayer : MonoBehaviour
     {
+        [SerializeField]
+        private Toggle _toggle;
+
         [Inject]
-        private ISettingsTable settings;
-        public Toggle toggle;
+        private ISettingsTable _settingsTable;
 
         private void OnEnable()
         {
-            settings.IsMultiplayer = toggle.isOn;
-            toggle.onValueChanged.AddListener(OnValueChanged);
+            _toggle.onValueChanged.AddListener(OnToggleChanged);
+            _toggle.isOn = _settingsTable.IsMultiplayer;
         }
 
         private void OnDisable()
         {
-            toggle.onValueChanged.RemoveListener(OnValueChanged);
+            if (_toggle != null)
+                _toggle.onValueChanged.RemoveListener(OnToggleChanged);
         }
 
-        private void OnValueChanged(bool newValue)
+        private void OnToggleChanged(bool multiplayer)
         {
-            settings.IsMultiplayer = newValue;
+            _settingsTable.IsMultiplayer = multiplayer;
         }
     }
 }
