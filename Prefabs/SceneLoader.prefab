@@ -444,7 +444,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7698745808124830646}
-  - component: {fileID: 1988818612066550788}
   m_Layer: 0
   m_Name: Play Sound
   m_TagString: Untagged
@@ -467,25 +466,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6023482073987670309}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1988818612066550788
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5494491812706589131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd4f8714f0e3f0a47a0c95606b26e4e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PuzzleProject.SoundAndMusic::PuzzleProject.SoundAndMusic.PlaySound
-  soundSource:
-    Guid:
-      Data1: -2106911026
-      Data2: 1186782820
-      Data3: 1724817568
-      Data4: -1715037896
-    Path: event:/Sounds/UI/Loading_Start
 --- !u!1 &5496193709677281023
 GameObject:
   m_ObjectHideFlags: 0
@@ -495,7 +475,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6680061391149898785}
-  - component: {fileID: 2795598580197695288}
   m_Layer: 0
   m_Name: Play Sound
   m_TagString: Untagged
@@ -518,25 +497,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1241907003425401515}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2795598580197695288
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5496193709677281023}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd4f8714f0e3f0a47a0c95606b26e4e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PuzzleProject.SoundAndMusic::PuzzleProject.SoundAndMusic.PlaySound
-  soundSource:
-    Guid:
-      Data1: -707568410
-      Data2: 1087397358
-      Data3: 952584336
-      Data4: -1218811175
-    Path: event:/Sounds/UI/Loading_End
 --- !u!1001 &7644771778787613483
 PrefabInstance:
   m_ObjectHideFlags: 0

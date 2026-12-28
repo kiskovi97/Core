@@ -357,7 +357,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6832670002286744080}
-  - component: {fileID: 8865075506214127900}
   m_Layer: 0
   m_Name: Play Sound
   m_TagString: Untagged
@@ -380,25 +379,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6423356019466186213}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8865075506214127900
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3241123285161676735}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd4f8714f0e3f0a47a0c95606b26e4e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PuzzleProject.SoundAndMusic::PuzzleProject.SoundAndMusic.PlaySound
-  soundSource:
-    Guid:
-      Data1: -1716332952
-      Data2: 1169085826
-      Data3: 1086678932
-      Data4: 2000489013
-    Path: event:/Sounds/UI/Window_Open
 --- !u!1 &3397802569669321739
 GameObject:
   m_ObjectHideFlags: 0
@@ -556,7 +536,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6990791536959089143}
-  - component: {fileID: 6390407451455717147}
   m_Layer: 0
   m_Name: Play Sound
   m_TagString: Untagged
@@ -579,25 +558,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 646226987332359214}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6390407451455717147
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5464003265968844504}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd4f8714f0e3f0a47a0c95606b26e4e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PuzzleProject.SoundAndMusic::PuzzleProject.SoundAndMusic.PlaySound
-  soundSource:
-    Guid:
-      Data1: 1526690199
-      Data2: 1243547287
-      Data3: 1558565037
-      Data4: 260131840
-    Path: event:/Sounds/UI/Window_Close
 --- !u!1 &7807521287867918583
 GameObject:
   m_ObjectHideFlags: 0
