@@ -22,7 +22,7 @@ namespace Kiskovi.Core
         {
             if (CachedType != null && typeof(InputBooleanSignal).IsAssignableFrom(CachedType))
             {
-                var instance = Activator.CreateInstance(CachedType, args: true);
+                var instance = Activator.CreateInstance(CachedType, true, SignalPlayerId);
                 _signalBus.TryFire(instance);
             }
             else
@@ -35,7 +35,7 @@ namespace Kiskovi.Core
         {
             if (CachedType != null && typeof(InputBooleanSignal).IsAssignableFrom(CachedType))
             {
-                var instance = Activator.CreateInstance(CachedType, args: false);
+                var instance = Activator.CreateInstance(CachedType, false, SignalPlayerId);
                 _signalBus.TryFire(instance);
             }
             else

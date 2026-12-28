@@ -11,7 +11,8 @@ namespace Kiskovi.Core
     {
         public bool value;
 
-        public InputBooleanSignal(bool value)
+        public InputBooleanSignal(bool value, PlayerId id)
+            : base(id)
         {
             this.value = value;
         }
@@ -21,7 +22,8 @@ namespace Kiskovi.Core
     {
         public float value;
 
-        public InputFloatSignal(float value)
+        public InputFloatSignal(float value, PlayerId id)
+            : base(id)
         {
             this.value = value;
         }
@@ -31,15 +33,28 @@ namespace Kiskovi.Core
     {
         public Vector2 value;
 
-        public InputVector2Signal(Vector2 value)
+        public InputVector2Signal(Vector2 value, PlayerId id)
+            : base(id)
         {
             this.value = value;
         }
     }
 
-    public class InputSimpleSignal : InputActionSignal { }
+    public class InputSimpleSignal : InputActionSignal
+    {
+        public InputSimpleSignal(PlayerId id)
+            : base(id) { }
+    }
 
-    public class InputActionSignal { }
+    public class InputActionSignal
+    {
+        public PlayerId playerId;
+
+        public InputActionSignal(PlayerId id)
+        {
+            playerId = id;
+        }
+    }
 
     public static class InputActionSignalTypeCache
     {
@@ -75,6 +90,12 @@ namespace Kiskovi.Core
     public abstract class InputSignalSender : MonoBehaviour
     {
         public InputActionReference actionReference;
+
+        [SerializeField]
+        [Tooltip("Player ID attached to signals created by this sender.")]
+        private PlayerId _playerId = PlayerId.Player1;
+
+        protected PlayerId SignalPlayerId => _playerId;
 
         [HideInInspector]
         public string inputActionSignalTypeName;

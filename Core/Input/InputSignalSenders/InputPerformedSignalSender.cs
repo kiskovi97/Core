@@ -20,7 +20,7 @@ namespace Kiskovi.Core
         {
             if (CachedType != null && typeof(InputSimpleSignal).IsAssignableFrom(CachedType))
             {
-                var instance = Activator.CreateInstance(CachedType);
+                var instance = Activator.CreateInstance(CachedType, SignalPlayerId);
                 _signalBus.TryFire(instance);
             }
             else

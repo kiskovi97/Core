@@ -19,6 +19,14 @@ namespace Kiskovi.Core
         private ActionList _onTeleportedActions = new();
 
         [Inject]
+        private SignalBus signalBus;
+
+        [Inject(Id = "PlayerId")]
+        private PlayerId _id;
+
+        public PlayerId Id => _id;
+
+        [Inject]
         private void InjectActions(DiContainer container)
         {
             _onMovedActions.Inject(container);
@@ -29,12 +37,6 @@ namespace Kiskovi.Core
         {
             _onTeleportedActions.Execute();
         }
-
-        [Inject]
-        private SignalBus signalBus;
-
-        [Inject(Id = "PlayerId")]
-        private PlayerId _id;
 
         private Vector2 movement;
 

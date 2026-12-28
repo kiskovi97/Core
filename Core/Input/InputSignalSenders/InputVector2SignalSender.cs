@@ -43,7 +43,7 @@ namespace Kiskovi.Core
 
             if (CachedType != null && typeof(InputVector2Signal).IsAssignableFrom(CachedType))
             {
-                var instance = Activator.CreateInstance(CachedType, value);
+                var instance = Activator.CreateInstance(CachedType, value, SignalPlayerId);
                 _signalBus.TryFire(instance);
             }
             else

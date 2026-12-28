@@ -24,7 +24,11 @@ namespace Kiskovi.Core
         {
             if (CachedType != null && typeof(InputFloatSignal).IsAssignableFrom(CachedType))
             {
-                var instance = Activator.CreateInstance(CachedType, context.ReadValue<float>());
+                var instance = Activator.CreateInstance(
+                    CachedType,
+                    context.ReadValue<float>(),
+                    SignalPlayerId
+                );
                 _signalBus.TryFire(instance);
             }
             else

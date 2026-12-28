@@ -24,7 +24,11 @@ namespace Kiskovi.Core
                 if (value != 0)
                 {
                     var boolValue = value > 0;
-                    var instance = Activator.CreateInstance(CachedType, args: boolValue);
+                    var instance = Activator.CreateInstance(
+                        CachedType,
+                        boolValue,
+                        SignalPlayerId
+                    );
                     _signalBus.TryFire(instance);
                 }
             }

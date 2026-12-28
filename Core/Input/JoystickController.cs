@@ -45,6 +45,10 @@ namespace Kiskovi.Core
         [HideInInspector]
         public string inputActionSignalTypeName;
 
+        [SerializeField]
+        [Tooltip("Player ID attached to signals created by this joystick.")]
+        private PlayerId _playerId = PlayerId.Player1;
+
         private Type _cachedType;
         protected Type CachedType
         {
@@ -181,7 +185,7 @@ namespace Kiskovi.Core
         {
             if (CachedType != null && typeof(InputVector2Signal).IsAssignableFrom(CachedType))
             {
-                var instance = Activator.CreateInstance(CachedType, direction);
+                var instance = Activator.CreateInstance(CachedType, direction, _playerId);
                 _signalBus.TryFire(instance);
             }
         }

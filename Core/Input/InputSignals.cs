@@ -17,55 +17,83 @@ namespace Kiskovi.Core
 
     public class MoveSignal : InputVector2Signal
     {
-        public MoveSignal(Vector2 move)
-            : base(move) { }
+        public MoveSignal(Vector2 move, PlayerId id)
+            : base(move, id) { }
     }
 
-    public class InspectSignal : InputSimpleSignal { }
+    public class InspectSignal : InputSimpleSignal
+    {
+        public InspectSignal(PlayerId id)
+            : base(id) { }
+    }
 
     public class UIInteractions
     {
-        public class ExitSignal : InputSimpleSignal { }
+        public class ExitSignal : InputSimpleSignal
+        {
+            public ExitSignal(PlayerId id)
+                : base(id) { }
+        }
 
-        public class AcceptSignal : InputSimpleSignal { }
+        public class AcceptSignal : InputSimpleSignal
+        {
+            public AcceptSignal(PlayerId id)
+                : base(id) { }
+        }
 
-        public class DeclineSignal : InputSimpleSignal { }
+        public class DeclineSignal : InputSimpleSignal
+        {
+            public DeclineSignal(PlayerId id)
+                : base(id) { }
+        }
 
-        public class DeleteSignal : InputSimpleSignal { }
+        public class DeleteSignal : InputSimpleSignal
+        {
+            public DeleteSignal(PlayerId id)
+                : base(id) { }
+        }
 
         public class Navigate : InputVector2Signal
         {
-            public Navigate(Vector2 delta)
-                : base(delta) { }
+            public Navigate(Vector2 delta, PlayerId id)
+                : base(delta, id) { }
         }
 
         public class NavigateUI : InputVector2Signal
         {
-            public NavigateUI(Vector2 delta)
-                : base(delta) { }
+            public NavigateUI(Vector2 delta, PlayerId id)
+                : base(delta, id) { }
         }
 
         public class DragUI : InputVector2Signal
         {
-            public DragUI(Vector2 delta)
-                : base(delta) { }
+            public DragUI(Vector2 delta, PlayerId id)
+                : base(delta, id) { }
         }
 
         public class NavigateTabsSignal : InputBooleanSignal
         {
-            public NavigateTabsSignal(bool forward)
-                : base(forward) { }
+            public NavigateTabsSignal(bool forward, PlayerId id)
+                : base(forward, id) { }
         }
 
         public class ModifyValueSignal : InputFloatSignal
         {
-            public ModifyValueSignal(float value)
-                : base(value) { }
+            public ModifyValueSignal(float value, PlayerId id)
+                : base(value, id) { }
         }
 
-        public class SkipSignal : InputSimpleSignal { }
+        public class SkipSignal : InputSimpleSignal
+        {
+            public SkipSignal(PlayerId id)
+                : base(id) { }
+        }
 
-        public class SkipDialogSignal : InputSimpleSignal { }
+        public class SkipDialogSignal : InputSimpleSignal
+        {
+            public SkipDialogSignal(PlayerId id)
+                : base(id) { }
+        }
     }
 
     public class InputSignals
