@@ -28,6 +28,7 @@ namespace Kiskovi.Core
         private bool _hasAppliedMode;
 
         public event Action<bool> ModeChanged;
+        public event Action<GameObject> PlayerPositionReset;
 
         public bool IsMultiplayer => _isMultiplayer;
 
@@ -100,6 +101,7 @@ namespace Kiskovi.Core
                 {
                     _playerTwoRoot.transform.position = _playerTwoStartPosition;
                     _playerTwoRoot.SetActive(true);
+                    PlayerPositionReset?.Invoke(_playerTwoRoot);
                 }
                 else
                 {
@@ -127,6 +129,7 @@ namespace Kiskovi.Core
 
             _playerTwoRoot.transform.position = _playerTwoStartPosition;
             _playerTwoRoot.SetActive(true);
+            PlayerPositionReset?.Invoke(_playerTwoRoot);
         }
 
         private void OnPlayerLeft(PlayerInput playerInput)
